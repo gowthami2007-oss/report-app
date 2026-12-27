@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Report Garbage</title>
+<style>
+body { font-family: Arial; text-align: center; padding: 30px; background: #e8f5e9; }
+h1 { color: #2e7d32; font-size: 32px; }
+form { background: white; display: inline-block; padding: 30px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+input, textarea { width: 300px; padding: 12px; border-radius: 10px; border: 1px solid #a5d6a7; margin: 5px; }
+button { background: #2e7d32; color: white; padding: 12px 25px; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>Garbage Report</h1>
+<br>
+<img src="https://png.pngtree.com/png-vector/20240927/ourmid/pngtree-girl-throw-trash-on-white-background-png-image_13918775.png" style="width: 150px;">
+<br>
+<p style="color: #2e7d32; font-weight: bold; font-size: 18px;">Put Trash in the Dustbin ♻️</p>
+
+<form method="POST" enctype="multipart/form-data">
+<label>Area Name:</label><br>
+<input type="text" name="area" required><br><br>
+<label>Problem Description:</label><br>
+<textarea name="problem" required></textarea><br><br>
+<label>Photo:</label><br>
+<input type="file" name="photo"><br><br>
+<button type="submit">Submit Report</button>
+</form>
+<br><br>
+<a href="/">Back to Home</a>
+
+</body>
+</html>

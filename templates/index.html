@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head><title>Smart Garbage</title></head>
+<body style="font-family:Arial; background:#e8f5e9; text-align:center;">
+<h1 style="background:#2e7d32; color:white; padding:20px;">🌿 Smart Garbage Management</h1>
+{% set pending = reports | selectattr('status', 'equalto', 'Pending') | list | length %}
+{% if pending > 0 %}
+<div style="background:#ff5252; color:white; padding:15px; font-size:18px; font-weight:bold; border-radius:10px; margin:15px;">
+🔔 {{ pending }} New Report(s) Pending! Cleaners, Please Take Action!
+</div>
+{% endif %}
+<br>
+{% if session.admin %}
+<a href="/logout">Logout</a>
+{% else %}
+<a href="/login">Admin Login</a>
+{% endif %}
+<a href="/report" style="background:#ff9800; color:white; padding:12px 25px; text-decoration:none; border-radius:8px;">Report Garbage Issue</a>
+<h2>Recent Reports</h2>
+{% for r in reports %}
+<div style="background:white; padding:15px; border-radius:10px; margin:15px;">
+<p><b>Area:</b> {{ r.area }}</p>
+<p><b>Problem:</b> {{ r.details }}</p>
+{% if r.photo %}
+<img src="/static/{{ r.photo }}" width="300">
+{% endif %}
+<p><b>Status:</b> {{ r.status }}
+{% if r.status != 'Cleaned' %}<a href="/mark_cleaned/{{ loop.index0 }}" style="background:green; color:white; padding:8px 12px;">Mark as Cleaned</a>{% endif %} <a href="/delete/{{ loop.index0 }}" style="background:red; color:white; padding:8px 12px;">Delete</a>
+</div>
+{% endfor %}
+</body>
+</html>
